@@ -5,13 +5,13 @@ import UIKit
 
 @MainActor
 struct PoppyHostTests {
-    @Test func hostRendersTheActiveRequestAndPromotesQueuedRequests() async throws {
+    @Test(.serialized, arguments: [false, true])
+    func hostRendersTheActiveRequestAndPromotesQueuedRequests(useDefaultStyle: Bool) async throws {
         let probe = RenderProbe()
-        let controller = UIHostingController(rootView: PoppyHost { (presenter: PoppyPresenter<String>) in
-            probe.content(presenter: presenter)
-        } presentation: { request in
-            probe.presentation(request)
-        })
+        let host = useDefaultStyle
+            ? PoppyHost(content: probe.content, presentation: probe.presentation)
+            : PoppyHost(style: .plain, content: probe.content, presentation: probe.presentation)
+        let controller = UIHostingController(rootView: host)
         // The Swift package test runner does not supply a UIWindowScene.
         let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 320, height: 480))
         window.rootViewController = controller
