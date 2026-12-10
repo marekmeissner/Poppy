@@ -4,12 +4,14 @@ import SwiftUI
 struct PoppySwipeDismissal<Request>: ViewModifier {
     let center: PoppyCenter<Request>
     let id: UUID
+    var snapBack: Animation?
 
     @GestureState private var translation: CGSize?
 
     func body(content: Content) -> some View {
         content
             .offset(y: translation.map { isDownward($0) ? $0.height : 0 } ?? 0)
+            .animation(translation == nil ? snapBack : nil, value: translation == nil)
             .simultaneousGesture(
                 DragGesture(coordinateSpace: .global)
                     .updating($translation) { value, translation, _ in
