@@ -10,7 +10,7 @@ let package = Package(
         .library(
             name: "Poppy",
             targets: ["Poppy"]
-        ),
+        )
     ],
     targets: [
         // Targets are the basic building blocks of a package, defining a module or a test suite.
@@ -18,15 +18,15 @@ let package = Package(
         .target(
             name: "Poppy",
             swiftSettings: [
-                .enableUpcomingFeature("ApproachableConcurrency"),
+                .enableUpcomingFeature("ApproachableConcurrency")
             ],
         ),
         .testTarget(
             name: "PoppyTests",
             dependencies: ["Poppy"],
             swiftSettings: [
-                .enableUpcomingFeature("ApproachableConcurrency"),
+                .enableUpcomingFeature("ApproachableConcurrency")
             ],
-        ),
+        )
     ]
 )
