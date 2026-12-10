@@ -1,5 +1,6 @@
 import Foundation
 
+/// Presentations coordinator,  FIFO queue 
 @MainActor
 final class PoppyCenter<Request> {
     struct Presentation: Identifiable {
