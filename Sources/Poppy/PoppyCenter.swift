@@ -1,12 +1,14 @@
 import Foundation
+import Observation
 
 /// Presentations coordinator,  FIFO queue 
+@Observable
 @MainActor
 final class PoppyCenter<Request> {
     struct Presentation: Identifiable {
         let id: UUID
         var request: Request
-        let timeout: TimeInterval?
+        let timeout: Duration?
     }
 
     private(set) var active: Presentation?
@@ -14,12 +16,12 @@ final class PoppyCenter<Request> {
 
     private let scheduler: PoppyScheduler
 
-    init(clock: any PoppySchedulingClock = PoppyDispatchClock()) {
+    init(clock: any PoppySchedulingClock = PoppySuspendingClock()) {
         self.scheduler = PoppyScheduler(clock: clock)
     }
 
-    /// The timeout is measured in seconds from when the presentation becomes active.
-    func present(_ request: Request, timeout: TimeInterval? = nil) -> UUID {
+    /// The timeout is measured from when the presentation becomes active.
+    func present(_ request: Request, timeout: Duration? = nil) -> UUID {
         let presentation = Presentation(id: UUID(), request: request, timeout: timeout)
         if active == nil {
             activate(presentation)

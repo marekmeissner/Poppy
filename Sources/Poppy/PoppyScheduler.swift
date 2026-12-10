@@ -1,34 +1,36 @@
-import Foundation
-
 @MainActor
 protocol PoppySchedulingClock {
-    /// Monotonic seconds from the clock's origin
-    var now: TimeInterval { get }
+    /// Elapsed time from the clock's origin
+    var now: Duration { get }
 
     /// Schedules an action for a later turn and returns a closure that cancels it
     func schedule(
-        at deadline: TimeInterval,
+        at deadline: Duration,
         action: @escaping @MainActor () -> Void
     ) -> @MainActor () -> Void
 }
 
 @MainActor
-struct PoppyDispatchClock: PoppySchedulingClock {
-    private let origin = DispatchTime.now()
+struct PoppySuspendingClock: PoppySchedulingClock {
+    private let origin = SuspendingClock.now
 
-    var now: TimeInterval {
-        TimeInterval(DispatchTime.now().uptimeNanoseconds - origin.uptimeNanoseconds) / 1_000_000_000
-    }
+    var now: Duration { origin.duration(to: SuspendingClock.now) }
 
     func schedule(
-        at deadline: TimeInterval,
+        at deadline: Duration,
         action: @escaping @MainActor () -> Void
     ) -> @MainActor () -> Void {
-        let work = DispatchWorkItem {
-            MainActor.assumeIsolated { action() }
+        let instant = origin + deadline
+        let task = Task {
+            do {
+                try await Task.sleep(until: instant, clock: .suspending)
+                try Task.checkCancellation()
+                action()
+            } catch {
+                // A cancelled sleep does not deliver its action.
+            }
         }
-        DispatchQueue.main.asyncAfter(deadline: origin + deadline, execute: work)
-        return { work.cancel() }
+        return { task.cancel() }
     }
 }
 
@@ -36,8 +38,8 @@ struct PoppyDispatchClock: PoppySchedulingClock {
 final class PoppyScheduler {
     private enum State {
         case idle
-        case running(deadline: TimeInterval, cancel: @MainActor () -> Void)
-        case paused(remaining: TimeInterval)
+        case running(deadline: Duration, cancel: @MainActor () -> Void)
+        case paused(remaining: Duration)
     }
 
     private let clock: any PoppySchedulingClock
@@ -52,17 +54,16 @@ final class PoppyScheduler {
         cancel()
     }
 
-    func start(after duration: TimeInterval, onTimeout: @escaping @MainActor () -> Void) {
+    func start(after duration: Duration, onTimeout: @escaping @MainActor () -> Void) {
         cancel()
-        guard duration.isFinite else { return }
         self.onTimeout = onTimeout
-        schedule(after: max(0, duration))
+        schedule(after: max(.zero, duration))
     }
 
     func pause() {
         guard case let .running(deadline, cancel) = state else { return }
         cancel()
-        state = .paused(remaining: max(0, deadline - clock.now))
+        state = .paused(remaining: max(.zero, deadline - clock.now))
     }
 
     func resume() {
@@ -78,7 +79,7 @@ final class PoppyScheduler {
         onTimeout = nil
     }
 
-    private func schedule(after delay: TimeInterval) {
+    private func schedule(after delay: Duration) {
         let deadline = clock.now + delay
         let cancel = clock.schedule(at: deadline) { [weak self] in
             self?.fire()
