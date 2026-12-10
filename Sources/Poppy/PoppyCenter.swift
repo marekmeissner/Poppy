@@ -6,15 +6,23 @@ final class PoppyCenter<Request> {
     struct Presentation: Identifiable {
         let id: UUID
         var request: Request
+        let timeout: TimeInterval?
     }
 
     private(set) var active: Presentation?
     private var pending: [Presentation] = []
 
-    func present(_ request: Request) -> UUID {
-        let presentation = Presentation(id: UUID(), request: request)
+    private let scheduler: PoppyScheduler
+
+    init(clock: any PoppySchedulingClock = PoppyDispatchClock()) {
+        self.scheduler = PoppyScheduler(clock: clock)
+    }
+
+    /// The timeout is measured in seconds from when the presentation becomes active.
+    func present(_ request: Request, timeout: TimeInterval? = nil) -> UUID {
+        let presentation = Presentation(id: UUID(), request: request, timeout: timeout)
         if active == nil {
-            active = presentation
+            activate(presentation)
         } else {
             pending.append(presentation)
         }
@@ -31,9 +39,31 @@ final class PoppyCenter<Request> {
 
     func dismiss(_ id: UUID) {
         if active?.id == id {
-            active = pending.isEmpty ? nil : pending.removeFirst()
+            activate(pending.isEmpty ? nil : pending.removeFirst())
         } else {
             pending.removeAll { $0.id == id }
+        }
+    }
+
+    func pauseTimeout(for id: UUID) {
+        guard active?.id == id else { return }
+        scheduler.pause()
+    }
+
+    func resumeTimeout(for id: UUID) {
+        guard active?.id == id else { return }
+        scheduler.resume()
+    }
+
+    private func activate(_ presentation: Presentation?) {
+        active = presentation
+        guard let presentation, let timeout = presentation.timeout else {
+            scheduler.cancel()
+            return
+        }
+        let id = presentation.id
+        scheduler.start(after: timeout) { [weak self] in
+            self?.dismiss(id)
         }
     }
 }
