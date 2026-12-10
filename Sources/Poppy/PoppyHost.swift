@@ -21,6 +21,7 @@ public struct PoppyHost<Request, Content: View, Presentation: View>: View {
             .overlay(alignment: .bottom) {
                 if let active = center.active {
                     presentation(active.request)
+                        .modifier(PoppySwipeDismissal(center: center, id: active.id))
                         .id(active.id)
                 }
             }

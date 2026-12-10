@@ -74,7 +74,7 @@ struct PoppySchedulerTests {
 }
 
 @MainActor
-private final class ManualPoppyClock: PoppySchedulingClock {
+final class ManualPoppyClock: PoppySchedulingClock {
     private struct ScheduledAction {
         let id: Int
         let deadline: Duration
