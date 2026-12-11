@@ -25,7 +25,7 @@ public struct PoppyHost<Request, Content: View, Presentation: View>: View {
     public var body: some View {
         let presenter = PoppyPresenter(center: center)
         content()
-            .overlay(alignment: .bottom) {
+            .overlay(alignment: .top) {
                 PoppyInteractiveContainer(center: center, motion: motion, style: style, render: presentation)
             }
             .environment(\.[PoppyPresenterKey<Request>()], presenter)

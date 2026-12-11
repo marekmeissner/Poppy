@@ -26,7 +26,7 @@ public struct PoppyMotion: Sendable {
     }
 
     var transition: AnyTransition {
-        let slide = AnyTransition.move(edge: .bottom).combined(with: .opacity)
+        let slide = AnyTransition.move(edge: .top).combined(with: .opacity)
         return .asymmetric(
             insertion: presentation.map { slide.animation($0) } ?? .identity,
             removal: dismissal.map { slide.animation($0) } ?? .identity
