@@ -9,13 +9,13 @@ public struct PoppyHost<Request, Content: View, Presentation: View>: View {
     private let motion: PoppyMotion
     private let style: PoppyStyle
     private let content: (PoppyPresenter<Request>) -> Content
-    private let presentation: (Request) -> Presentation
+    private let presentation: (Request, PoppyHandle<Request>) -> Presentation
 
     public init(
         motion: PoppyMotion = PoppyMotion(),
         style: PoppyStyle = PoppyStyle(),
         @ViewBuilder content: @escaping (PoppyPresenter<Request>) -> Content,
-        @ViewBuilder presentation: @escaping (Request) -> Presentation
+        @ViewBuilder presentation: @escaping (Request, PoppyHandle<Request>) -> Presentation
     ) {
         self.motion = motion
         self.style = style
@@ -29,7 +29,7 @@ public struct PoppyHost<Request, Content: View, Presentation: View>: View {
             .overlay(alignment: .bottom) {
                 ZStack {
                     if let active = center.active {
-                        style.apply(to: presentation(active.request))
+                        style.apply(to: PoppyContent(active: active, center: center, render: presentation))
                             .modifier(PoppySwipeDismissal(
                                 center: center,
                                 id: active.id,

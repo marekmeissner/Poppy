@@ -6,7 +6,7 @@ import UIKit
 @MainActor
 struct PoppyHostTests {
     @Test(.serialized, arguments: [false, true])
-    func hostRendersTheActiveRequestAndPromotesQueuedRequests(useDefaultStyle: Bool) async throws {
+    func hostRendersAndRoutesContentActions(useDefaultStyle: Bool) async throws {
         let probe = RenderProbe()
         let host = useDefaultStyle
             ? PoppyHost(content: probe.content, presentation: probe.presentation)
@@ -22,17 +22,24 @@ struct PoppyHostTests {
         #expect(probe.latestRequest == nil)
 
         let presenter = try #require(probe.presenter)
-        let first = presenter.present("First")
-        let second = presenter.present("Second")
+        presenter.present("First")
+        presenter.present("Second")
         try await waitForRender { probe.latestRequest == "First" && probe.isPresenting }
 
-        first.update(with: "Updated first")
+        let firstActions = try #require(probe.latestActions)
+        firstActions.update(with: "Updated first")
         try await waitForRender { probe.latestRequest == "Updated first" }
 
-        first.dismiss()
+        firstActions.dismiss()
         try await waitForRender { probe.latestRequest == "Second" && probe.isPresenting }
 
-        second.dismiss()
+        let secondActions = try #require(probe.latestActions)
+        firstActions.update(with: "Stale update")
+        firstActions.dismiss()
+        secondActions.update(with: "Updated second")
+        try await waitForRender { probe.latestRequest == "Updated second" }
+
+        secondActions.dismiss()
         try await waitForRender { !probe.isPresenting }
     }
 
@@ -49,6 +56,7 @@ struct PoppyHostTests {
 private final class RenderProbe {
     var presenter: PoppyPresenter<String>?
     var latestRequest: String?
+    var latestActions: PoppyHandle<String>?
     private var visibleIDs: Set<UUID> = []
     var isPresenting: Bool { !visibleIDs.isEmpty }
 
@@ -57,8 +65,9 @@ private final class RenderProbe {
         return Color.clear
     }
 
-    func presentation(_ request: String) -> some View {
+    func presentation(_ request: String, actions: PoppyHandle<String>) -> some View {
         latestRequest = request
+        latestActions = actions
         return Text(request)
             .modifier(TrackVisibility(probe: self))
     }
