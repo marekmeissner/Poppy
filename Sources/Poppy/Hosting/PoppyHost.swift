@@ -7,13 +7,13 @@ public struct PoppyHost<Request, Content: View, Presentation: View>: View {
 
     private let motion: PoppyMotion
     private let style: PoppyStyle
-    private let content: (PoppyPresenter<Request>) -> Content
+    private let content: () -> Content
     private let presentation: (Request, PoppyHandle<Request>) -> Presentation
 
     public init(
         motion: PoppyMotion = PoppyMotion(),
         style: PoppyStyle = PoppyStyle(),
-        @ViewBuilder content: @escaping (PoppyPresenter<Request>) -> Content,
+        @ViewBuilder content: @escaping () -> Content,
         @ViewBuilder presentation: @escaping (Request, PoppyHandle<Request>) -> Presentation
     ) {
         self.motion = motion
@@ -23,9 +23,11 @@ public struct PoppyHost<Request, Content: View, Presentation: View>: View {
     }
 
     public var body: some View {
-        content(PoppyPresenter(center: center))
+        let presenter = PoppyPresenter(center: center)
+        content()
             .overlay(alignment: .bottom) {
                 PoppyInteractiveContainer(center: center, motion: motion, style: style, render: presentation)
             }
+            .environment(\.[PoppyPresenterKey<Request>()], presenter)
     }
 }

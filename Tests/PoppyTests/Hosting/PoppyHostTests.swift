@@ -18,12 +18,13 @@ struct PoppyHostTests {
         window.makeKeyAndVisible()
         defer { window.isHidden = true }
 
-        try await waitForRender { probe.presenter != nil }
+        try await waitForRender { probe.nestedPresenter != nil }
         #expect(probe.latestRequest == nil)
+        #expect(probe.hasMismatchedPresenter == false)
 
-        let presenter = try #require(probe.presenter)
-        presenter.present(PoppyRequest(content: "First"))
-        presenter.present(PoppyRequest(content: "Second"))
+        let nestedPresenter = try #require(probe.nestedPresenter)
+        nestedPresenter.present(PoppyRequest(content: "First"))
+        nestedPresenter.present(PoppyRequest(content: "Second"))
         try await waitForRender { probe.latestRequest == "First" && probe.isPresenting }
 
         let firstActions = try #require(probe.latestActions)
@@ -54,15 +55,17 @@ struct PoppyHostTests {
 
 @MainActor
 private final class RenderProbe {
-    var presenter: PoppyPresenter<String>?
+    var nestedPresenter: PoppyPresenter<String>?
+    var hasMismatchedPresenter: Bool?
     var latestRequest: String?
     var latestActions: PoppyHandle<String>?
     private var visibleIDs: Set<UUID> = []
     var isPresenting: Bool { !visibleIDs.isEmpty }
 
-    func content(presenter: PoppyPresenter<String>) -> some View {
-        self.presenter = presenter
-        return Color.clear
+    func content() -> some View {
+        VStack {
+            NestedPresenterProbe(probe: self)
+        }
     }
 
     func presentation(_ request: String, actions: PoppyHandle<String>) -> some View {
@@ -70,6 +73,18 @@ private final class RenderProbe {
         latestActions = actions
         return Text(request)
             .modifier(TrackVisibility(probe: self))
+    }
+
+    private struct NestedPresenterProbe: View {
+        @PoppyEnvironmentPresenter<String> private var presenter
+        @PoppyEnvironmentPresenter<Int> private var mismatchedPresenter
+        let probe: RenderProbe
+
+        var body: some View {
+            probe.nestedPresenter = presenter
+            probe.hasMismatchedPresenter = mismatchedPresenter != nil
+            return Color.clear
+        }
     }
 
     private struct TrackVisibility: ViewModifier {
