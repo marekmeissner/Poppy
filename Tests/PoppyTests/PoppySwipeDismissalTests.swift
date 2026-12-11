@@ -7,7 +7,7 @@ struct PoppySwipeDismissalTests {
     @Test func cancellationResumesTheRemainingTimeout() throws {
         let clock = ManualPoppyClock()
         let center = PoppyCenter<String>(clock: clock)
-        PoppyPresenter(center: center).present("Timed", timeout: .seconds(5))
+        PoppyPresenter(center: center).present(PoppyRequest(content: "Timed", timeout: .seconds(5)))
         let id = try #require(center.active?.id)
         let swipe = PoppySwipeDismissal(center: center, id: id)
 

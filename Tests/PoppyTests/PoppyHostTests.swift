@@ -22,8 +22,8 @@ struct PoppyHostTests {
         #expect(probe.latestRequest == nil)
 
         let presenter = try #require(probe.presenter)
-        presenter.present("First")
-        presenter.present("Second")
+        presenter.present(PoppyRequest(content: "First"))
+        presenter.present(PoppyRequest(content: "Second"))
         try await waitForRender { probe.latestRequest == "First" && probe.isPresenting }
 
         let firstActions = try #require(probe.latestActions)

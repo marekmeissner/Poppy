@@ -1,20 +1,16 @@
 /// Presents requests within the scene that supplied this presenter
 @MainActor
-public struct PoppyPresenter<Request> {
-    private let center: PoppyCenter<Request>
+public struct PoppyPresenter<Content> {
+    private let center: PoppyCenter<Content>
 
-    init(center: PoppyCenter<Request>) {
+    init(center: PoppyCenter<Content>) {
         self.center = center
-    }
-
-    @discardableResult
-    public func present(_ request: Request) -> PoppyHandle<Request> {
-        present(request, timeout: nil)
     }
 
     /// Presents a request with an optional timeout measured from activation.
     @discardableResult
-    public func present(_ request: Request, timeout: Duration?) -> PoppyHandle<Request> {
-        PoppyHandle(id: center.present(request, timeout: timeout), center: center)
+    public func present(_ request: PoppyRequest<Content>) -> PoppyHandle<Content> {
+        let id = center.present(request.content, timeout: request.timeout)
+        return PoppyHandle(id: id, center: center)
     }
 }
