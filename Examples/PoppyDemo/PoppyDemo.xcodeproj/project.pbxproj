@@ -1,0 +1,469 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 60;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0B7555AC0D660249E06512AC /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4FBF57AC64276A8BAE8DB00B /* Foundation.framework */; };
+		828882ABC68AB84DE99D059A /* PoppyDemoUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D7A0362FF5330ED31811D1A /* PoppyDemoUITests.swift */; };
+		A04CFF2A47937439AD84F774 /* PoppyDemoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14EB3528632EE209BEB74E5B /* PoppyDemoApp.swift */; };
+		C4A27DA930E3C94800DA6000 /* Poppy in Frameworks */ = {isa = PBXBuildFile; productRef = C4A27DA830E3C94800DA6000 /* Poppy */; };
+		D5D919A1C4899E9A25D680F8 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4FBF57AC64276A8BAE8DB00B /* Foundation.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		4DD1F94EBE0751C912B0E90C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E9F9C0EE6A170B609312BCEC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6F983207FE07E3EF20DAEB54;
+			remoteInfo = PoppyDemo;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0D7A0362FF5330ED31811D1A /* PoppyDemoUITests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PoppyDemoUITests.swift; sourceTree = "<group>"; };
+		14EB3528632EE209BEB74E5B /* PoppyDemoApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PoppyDemoApp.swift; sourceTree = "<group>"; };
+		37F170DA08F5D0BF0D16B05F /* PoppyDemo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PoppyDemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4FBF57AC64276A8BAE8DB00B /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		C47886DFF6712F37F6E96431 /* PoppyDemoUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PoppyDemoUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		BE28CC45DC5DE9DCFE429279 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0B7555AC0D660249E06512AC /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EF37CF3DAE9BF9387B283D49 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D5D919A1C4899E9A25D680F8 /* Foundation.framework in Frameworks */,
+				C4A27DA930E3C94800DA6000 /* Poppy in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		37BAA847172190915649243C /* PoppyDemoUITests */ = {
+			isa = PBXGroup;
+			children = (
+				0D7A0362FF5330ED31811D1A /* PoppyDemoUITests.swift */,
+			);
+			path = PoppyDemoUITests;
+			sourceTree = "<group>";
+		};
+		9097ED4317482A2EA9C203DD /* PoppyDemo */ = {
+			isa = PBXGroup;
+			children = (
+				14EB3528632EE209BEB74E5B /* PoppyDemoApp.swift */,
+			);
+			path = PoppyDemo;
+			sourceTree = "<group>";
+		};
+		B60E12D74F01E284896BBA38 = {
+			isa = PBXGroup;
+			children = (
+				F4E64071B2994FFFCE8F26EA /* Products */,
+				ED3F4CBBBEF3B70F13305BB6 /* Frameworks */,
+				9097ED4317482A2EA9C203DD /* PoppyDemo */,
+				37BAA847172190915649243C /* PoppyDemoUITests */,
+			);
+			sourceTree = "<group>";
+		};
+		CB5FC37D9F771A6E0BC7DCC3 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				4FBF57AC64276A8BAE8DB00B /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		ED3F4CBBBEF3B70F13305BB6 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				CB5FC37D9F771A6E0BC7DCC3 /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		F4E64071B2994FFFCE8F26EA /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				37F170DA08F5D0BF0D16B05F /* PoppyDemo.app */,
+				C47886DFF6712F37F6E96431 /* PoppyDemoUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		6F983207FE07E3EF20DAEB54 /* PoppyDemo */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 98CCE492EE1CED73E462D2DF /* Build configuration list for PBXNativeTarget "PoppyDemo" */;
+			buildPhases = (
+				AC9374E5DED61D51506FEC8E /* Sources */,
+				EF37CF3DAE9BF9387B283D49 /* Frameworks */,
+				253AFDBD0D469557AA48B7ED /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PoppyDemo;
+			packageProductDependencies = (
+				C4A27DA830E3C94800DA6000 /* Poppy */,
+			);
+			productName = PoppyDemo;
+			productReference = 37F170DA08F5D0BF0D16B05F /* PoppyDemo.app */;
+			productType = "com.apple.product-type.application";
+		};
+		7A51BA6DF5837C357F593105 /* PoppyDemoUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BA8FCD8242AA549EA5088A75 /* Build configuration list for PBXNativeTarget "PoppyDemoUITests" */;
+			buildPhases = (
+				690BA4004DA4234CB6847A1A /* Sources */,
+				BE28CC45DC5DE9DCFE429279 /* Frameworks */,
+				49734BBE79799CC6ACC85B73 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E8CB630BBF7CE63C56D3B18E /* PBXTargetDependency */,
+			);
+			name = PoppyDemoUITests;
+			productName = PoppyDemoUITests;
+			productReference = C47886DFF6712F37F6E96431 /* PoppyDemoUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E9F9C0EE6A170B609312BCEC /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					7A51BA6DF5837C357F593105 = {
+						TestTargetID = 6F983207FE07E3EF20DAEB54;
+					};
+				};
+			};
+			buildConfigurationList = F5491D772873A0EF4FC658E2 /* Build configuration list for PBXProject "PoppyDemo" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = B60E12D74F01E284896BBA38;
+			packageReferences = (
+				C4A27DA730E3C94800DA6000 /* XCLocalSwiftPackageReference "../.." */,
+			);
+			productRefGroup = F4E64071B2994FFFCE8F26EA /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				6F983207FE07E3EF20DAEB54 /* PoppyDemo */,
+				7A51BA6DF5837C357F593105 /* PoppyDemoUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		253AFDBD0D469557AA48B7ED /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		49734BBE79799CC6ACC85B73 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		690BA4004DA4234CB6847A1A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				828882ABC68AB84DE99D059A /* PoppyDemoUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AC9374E5DED61D51506FEC8E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A04CFF2A47937439AD84F774 /* PoppyDemoApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		E8CB630BBF7CE63C56D3B18E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = PoppyDemo;
+			target = 6F983207FE07E3EF20DAEB54 /* PoppyDemo */;
+			targetProxy = 4DD1F94EBE0751C912B0E90C /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1203ED68A9DDE99907953F6E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.poppy.examples.PoppyDemoUITests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = PoppyDemo;
+			};
+			name = Debug;
+		};
+		1D969E59F8852597AB810357 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		82B08F9049BF0794982BA9B1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		8FD70AE79C35C89D54757698 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				DEVELOPMENT_TEAM = 4PZ8JFTY86;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Poppy Demo";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.poppy.examples.PoppyDemo;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		D44AFF97DBDA1DE049B07AB7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.poppy.examples.PoppyDemoUITests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = PoppyDemo;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		E576003B8A94824E5F8F7133 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				DEVELOPMENT_TEAM = 4PZ8JFTY86;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Poppy Demo";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.poppy.examples.PoppyDemo;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		98CCE492EE1CED73E462D2DF /* Build configuration list for PBXNativeTarget "PoppyDemo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E576003B8A94824E5F8F7133 /* Release */,
+				8FD70AE79C35C89D54757698 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		BA8FCD8242AA549EA5088A75 /* Build configuration list for PBXNativeTarget "PoppyDemoUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D44AFF97DBDA1DE049B07AB7 /* Release */,
+				1203ED68A9DDE99907953F6E /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F5491D772873A0EF4FC658E2 /* Build configuration list for PBXProject "PoppyDemo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				82B08F9049BF0794982BA9B1 /* Debug */,
+				1D969E59F8852597AB810357 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		C4A27DA730E3C94800DA6000 /* XCLocalSwiftPackageReference "../.." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../..;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		C4A27DA830E3C94800DA6000 /* Poppy */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C4A27DA730E3C94800DA6000 /* XCLocalSwiftPackageReference "../.." */;
+			productName = Poppy;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = E9F9C0EE6A170B609312BCEC /* Project object */;
+}
