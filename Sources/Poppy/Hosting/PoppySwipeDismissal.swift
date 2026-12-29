@@ -10,7 +10,7 @@ struct PoppySwipeDismissal<Request>: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .offset(y: translation.map { isDownward($0) ? $0.height : 0 } ?? 0)
+            .offset(y: translation.map { isUpward($0) ? $0.height : 0 } ?? 0)
             .animation(translation == nil ? snapBack : nil, value: translation == nil)
             .simultaneousGesture(
                 DragGesture(coordinateSpace: .global)
@@ -38,14 +38,14 @@ struct PoppySwipeDismissal<Request>: ViewModifier {
     }
 
     func endDrag(translation: CGSize) {
-        if isDownward(translation), translation.height >= 80 {
+        if isUpward(translation), translation.height <= -80 {
             center.dismiss(id)
         } else {
             dragActivityChanged(false)
         }
     }
 
-    private func isDownward(_ translation: CGSize) -> Bool {
-        translation.height > abs(translation.width)
+    private func isUpward(_ translation: CGSize) -> Bool {
+        -translation.height > abs(translation.width)
     }
 }

@@ -24,9 +24,9 @@ struct PoppySwipeDismissalTests {
     }
 
     @Test(arguments: [
-        CGSize(width: 0, height: 79),
-        CGSize(width: 100, height: 90),
-        CGSize(width: 0, height: -100)
+        CGSize(width: 0, height: -79),
+        CGSize(width: 100, height: -90),
+        CGSize(width: 0, height: 100)
     ])
     func incompleteSwipesKeepThePresentationAndResumeTheTimer(translation: CGSize) {
         let clock = ManualPoppyClock()
@@ -42,7 +42,7 @@ struct PoppySwipeDismissalTests {
         #expect(center.active == nil)
     }
 
-    @Test func completedSwipeDismissesAndLeavesThePromotedTimeoutRunning() {
+    @Test func completedUpwardSwipeDismissesAndLeavesThePromotedTimeoutRunning() {
         let clock = ManualPoppyClock()
         let center = PoppyCenter<String>(clock: clock)
         let first = center.present("First", timeout: .seconds(1))
@@ -50,7 +50,7 @@ struct PoppySwipeDismissalTests {
         let swipe = PoppySwipeDismissal(center: center, id: first)
 
         swipe.dragActivityChanged(true)
-        swipe.endDrag(translation: CGSize(width: 20, height: 80))
+        swipe.endDrag(translation: CGSize(width: 20, height: -80))
         #expect(center.active?.id == second)
 
         swipe.dragActivityChanged(false)
