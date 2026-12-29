@@ -38,7 +38,7 @@ struct PoppySwipeDismissal<Request>: ViewModifier {
     }
 
     func endDrag(translation: CGSize) {
-        if isUpward(translation), translation.height <= -80 {
+        if isUpward(translation), translation.height <= -20 {
             center.dismiss(id)
         } else {
             dragActivityChanged(false)
